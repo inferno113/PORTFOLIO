@@ -36,7 +36,7 @@ export function ReadingOverlay() {
         })}
 
       <div className={textView ? 'textview' : 'visually-hidden'} role={textView ? 'dialog' : undefined} aria-label={textView ? 'Page text' : undefined}>
-        <article className="paper-sheet" aria-live="polite">
+        <article className="leaf mat" aria-live="polite">
           <h2 className="visually-hidden">{content.title}</h2>
           <BlockView blocks={content.left.blocks} showActions={textView} />
           <hr />

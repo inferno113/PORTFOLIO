@@ -135,10 +135,53 @@ export interface Links {
   github?: string;
 }
 
+/** One stop on a journey through a system. */
+export interface FlowStep {
+  /** Where it happens: the id of a node. */
+  at: string;
+  title: string;
+  text: string;
+  /** The call, file or rule behind it, set in the editor's typeface. */
+  code?: string;
+}
+
+export interface Flow {
+  label: string;
+  steps: FlowStep[];
+}
+
+/** A system laid out as a map: parts that explain themselves, and journeys through them. */
+export interface SystemMap extends Diagram {
+  /** What each node is for, by id. */
+  about: Record<string, string>;
+  flows: Flow[];
+}
+
+/** Something that went wrong, and what was done about it. */
+export interface Fix {
+  title: string;
+  problem: string;
+  fix: string;
+}
+
+/** A picture of the running product, shown on the laptop. */
+export interface Screen {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+/** Small working models of an idea; see ui/case/demos. */
+export type DemoId = 'match-score' | 'stage-line' | 'certificate' | 'resume-preview' | 'reply-cleaner' | 'terminal' | 'compliance-cycle' | 'shortlist';
+
+/** A chapter of a detail page. Everything but the heading is optional, and shown in this order. */
 export interface DetailSection {
   heading: string;
   paragraphs?: string[];
+  map?: SystemMap;
+  demo?: DemoId;
   items?: { title: string; text?: string }[];
+  fixes?: Fix[];
   figure?: Figure;
   caption?: string;
   /** Marks a section whose content is still to be written. */
@@ -152,10 +195,18 @@ export interface Detail {
   title: string;
   subtitle: string;
   status?: string;
+  /** Colour of the leather and cloth on the page. */
+  cloth: string;
+  /** What the laptop shows: pictures, or a terminal that types these lines. With neither, `hero` is shown instead. */
+  screens?: Screen[];
+  terminal?: string[];
   hero: Figure;
   heroCaption?: string;
   facts: [string, string][];
-  stack: string[];
+  /** Counts worth seeing at a glance. Only ones that can be checked. */
+  figures?: [string, string][];
+  /** Each technology, and what it does here. */
+  stack: { name: string; role?: string }[];
   sections: DetailSection[];
   links: Links;
 }
@@ -177,5 +228,13 @@ export interface Project {
   figureCaption?: string;
   links: Links;
   featured: boolean;
+  /** `role` in a few words. */
+  part?: string;
+  cloth: string;
+  screens?: Screen[];
+  terminal?: string[];
+  figures?: [string, string][];
+  /** What each of `technologies`, and anything else on the shelf, does in this project. */
+  shelf?: { name: string; role?: string }[];
   detail: DetailSection[];
 }

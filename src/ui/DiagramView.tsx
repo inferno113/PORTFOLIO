@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { Diagram } from '../data/types';
-import { edgePoints } from '../world/textures/plates';
+import { edgePoints } from '../utils/diagram';
 
 /** SVG version of a diagram, for detail pages and the flat edition. */
 export function DiagramView({ diagram }: { diagram: Diagram }) {

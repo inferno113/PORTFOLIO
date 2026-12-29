@@ -67,7 +67,8 @@ function bindInput(canvas: HTMLCanvasElement, getWorld: () => World | null): () 
     'wheel',
     (event) => {
       if (getState().phase !== 'LIBRARY_IDLE') return;
-      const now = performance.now();
+      // When it happened, not when it was handled: a busy moment must not make one push look like two.
+      const now = event.timeStamp;
       const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       const size = Math.abs(delta);
       const paused = now - lastEvent > SCROLL.pauseMs;

@@ -1,12 +1,12 @@
 import type { Action, Block, Figure } from '../data/types';
 import { ActionLink } from './ActionLink';
 import { DiagramView } from './DiagramView';
+import { PlateView } from './PlateView';
 
 export function FigureView({ figure, caption }: { figure: Figure; caption?: string }) {
-  if (figure.kind === 'plate') return null; // Decorative only.
   return (
     <figure className="figure">
-      {figure.kind === 'image' ? <img src={figure.src} alt={figure.alt} loading="lazy" /> : <DiagramView diagram={figure.diagram} />}
+      {figure.kind === 'image' ? <img src={figure.src} alt={figure.alt} loading="lazy" /> : figure.kind === 'diagram' ? <DiagramView diagram={figure.diagram} /> : <PlateView plate={figure.plate} />}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
@@ -76,12 +76,13 @@ export function BlockView({ blocks, showActions = true, onFollow }: Props) {
           case 'tags':
             return <p key={i} className="tags">{block.items.join(' · ')}</p>;
           case 'figure':
-            return <FigureView key={i} figure={block.figure} caption={block.caption} />;
+            // Out of sight, for screen readers alone, an illustration has nothing to say.
+            return showActions || block.figure.kind !== 'plate' ? <FigureView key={i} figure={block.figure} caption={block.caption} /> : null;
           case 'actions':
             return showActions ? (
               <p key={i} className="actions">
                 {block.items.map((action, n) => (
-                  <ActionLink key={n} action={action} className={`button button--paper ${n ? 'button--quiet' : ''}`} onFollow={onFollow} />
+                  <ActionLink key={n} action={action} className={`button ${n ? 'button--quiet' : ''}`} onFollow={onFollow} />
                 ))}
               </p>
             ) : null;

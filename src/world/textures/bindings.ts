@@ -123,7 +123,7 @@ export function bind(job: BindingJob): CoverMaps {
   };
   const layers: Layers = { foil: layer(), ink: layer(), blind: layer() };
   job.paint(layers);
-  fillPattern(layers.foil, wearTile(), 0.62, 'destination-out');
+  fillPattern(layers.foil, wearTile(), 0.4, 'destination-out');
   fillPattern(layers.ink, wearTile(), 0.45, 'destination-out');
 
   // --- Colour: dye, grain, patina, then handling along the edges -------------
@@ -142,7 +142,8 @@ export function bind(job: BindingJob): CoverMaps {
   surface.fillStyle = leather ? 'rgb(0,138,0)' : 'rgb(0,214,0)';
   surface.fillRect(0, 0, width, height);
   fillPattern(surface, tile, leather ? 0.3 : 0.12, 'soft-light');
-  surface.drawImage(tinted(layers.foil.canvas, 'rgb(0,92,150)'), 0, 0);
+  // Half metal, half paint: pure metal goes dark wherever it has only a dark room to reflect.
+  surface.drawImage(tinted(layers.foil.canvas, 'rgb(0,104,92)'), 0, 0);
 
   // --- Relief: tooling and gilding are pressed below the grain ----------------
   const { ctx: relief } = makeCanvas(width, height, true);

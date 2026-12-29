@@ -1,5 +1,6 @@
-import { titles } from './titles';
 import { complianceEngine, terminalRelay } from './diagrams';
+import { complianceMap, terminalMap } from './maps';
+import { titles } from './titles';
 import type { Detail } from './types';
 
 export const privafy = {
@@ -9,46 +10,60 @@ export const privafy = {
   stack: ['Go', 'Linux', 'Kubernetes', 'WebSockets', 'PostgreSQL', 'NATS', 'Protocol Buffers', 'mTLS', 'Docker'],
 } as const;
 
-/** Long-form engineering stories, opened from the book of experience. */
+/** Long-form engineering stories, opened from the book of experience. Conceptual on purpose: no internal names or code. */
 export const experienceDetails: Detail[] = [
   {
     id: 'live-terminal',
     eyebrow: `${titles.experience} · Privafy`,
     title: 'A Terminal Across Five Services',
     subtitle: 'Remote debugging for cloud services, live over WebSockets.',
+    cloth: '#3f3a2f',
+    terminal: ['$ connect cloud-service', 'waiting at the rendezvous', 'both ends are here', 'bridged', '$ '],
     hero: { kind: 'diagram', diagram: terminalRelay },
-    heroCaption: 'Conceptual view of the relay',
     facts: [
       ['Company', privafy.company],
       ['Role', privafy.title],
       ['Period', privafy.period],
-      ['Scope', '5 microservices'],
     ],
-    stack: ['Go', 'WebSockets', 'Kubernetes', 'CoreDNS'],
+    figures: [
+      ['5', 'microservices'],
+      ['2', 'goroutines per session'],
+    ],
+    stack: [
+      { name: 'Go', role: 'The rendezvous service, and a goroutine for each direction' },
+      { name: 'WebSockets', role: 'A connection that stays open both ways' },
+      { name: 'Kubernetes', role: 'Runs the services, and tells each copy who it is' },
+      { name: 'CoreDNS', role: 'Turns an identity into an address' },
+    ],
     links: {},
     sections: [
       {
-        heading: 'Overview',
-        paragraphs: [
-          'A live terminal relay that lets engineers open a remote shell on a cloud service and debug it in real time. The feature spans five microservices.',
-        ],
-      },
-      {
         heading: 'The problem',
         paragraphs: [
-          'Neither end of a debugging session can simply dial the other. The two sides need a place to meet, and that place has to know which connection belongs to which session.',
+          'To debug a cloud service, an engineer needs a shell on it. But neither end can simply dial the other.',
+          'The two sides need a place to meet, and that place has to know which connection belongs to which session.',
         ],
       },
       {
-        heading: 'Implementation',
+        heading: 'Meeting in the middle',
+        paragraphs: ['Pick any part to see what it is for, or follow a session as it opens.'],
+        map: terminalMap,
+      },
+      {
+        heading: 'Both directions at once',
+        paragraphs: ['A terminal is two conversations: what you type, and what comes back. Run a command that keeps talking, then type another before it has finished.'],
+        demo: 'terminal',
+      },
+      {
+        heading: 'What I built',
         items: [
-          { title: 'Rendezvous service', text: 'A concurrent WebSocket service where both ends of a session meet.' },
-          { title: 'Bidirectional bridging', text: 'Goroutines carry each direction of the stream independently.' },
-          { title: 'Routing', text: 'The Kubernetes Downward API and CoreDNS direct a session to the right instance.' },
+          { title: 'The rendezvous', text: 'A concurrent WebSocket service where both ends of a session meet.' },
+          { title: 'The bridge', text: 'Goroutines that carry each direction of the stream on its own.' },
+          { title: 'The routing', text: 'The Kubernetes Downward API and CoreDNS bring both ends to the same instance.' },
         ],
       },
-      { heading: 'Technical challenges', pending: 'A story about teardown, back-pressure or reconnects' },
-      { heading: 'Result', paragraphs: ['Engineers can debug cloud services remotely, in real time.'] },
+      { heading: 'The hard part', pending: 'A story about teardown, back-pressure or reconnects' },
+      { heading: 'What it changed', paragraphs: ['Engineers can open a shell on a cloud service and debug it remotely, in real time.'] },
     ],
   },
   {
@@ -57,45 +72,52 @@ export const experienceDetails: Detail[] = [
     title: 'The Compliance Engine',
     subtitle: 'Deciding whether a Linux device can be trusted, and remembering the answer safely.',
     status: 'In development',
+    cloth: '#23423f',
+    terminal: ['$ posture --check', 'evaluating this device', 'comparing with last time', 'state encrypted and stored', '$ '],
     hero: { kind: 'diagram', diagram: complianceEngine },
-    heroCaption: 'One evaluation cycle, simplified',
     facts: [
       ['Company', privafy.company],
       ['Role', privafy.title],
       ['Period', privafy.period],
       ['Platform', 'Linux'],
     ],
-    stack: ['Go', 'Linux', 'AES-GCM', 'REST', 'Protocol Buffers'],
+    stack: [
+      { name: 'Go', role: 'The engine itself' },
+      { name: 'Linux', role: 'The devices it looks after' },
+      { name: 'AES-GCM', role: 'Encrypts the state kept on the device' },
+      { name: 'REST', role: 'Carries results to the cloud' },
+      { name: 'Protocol Buffers', role: 'Contracts between services' },
+    ],
     links: {},
     sections: [
       {
-        heading: 'Overview',
-        paragraphs: [
-          'A Go engine that evaluates the security posture of Linux devices and feeds the result into Zero Trust Network Access.',
-        ],
-      },
-      {
         heading: 'The problem',
         paragraphs: [
-          'A device agent restarts, loses its network and runs on machines nobody is watching. Posture data has to survive all of that without being exposed or silently going stale.',
+          'An agent on a device restarts, loses its network, and runs on machines nobody is watching.',
+          'What it knows about the device has to survive all of that, without being exposed and without quietly going stale.',
         ],
       },
       {
-        heading: 'Implementation',
+        heading: 'One evaluation',
+        paragraphs: ['Pick any part to see what it is for, or follow a check from start to finish.'],
+        map: complianceMap,
+      },
+      {
+        heading: 'Give it a bad day',
+        paragraphs: ['Most of the design is about what goes wrong. Start a check, then pull the network out, or restart it half way through.'],
+        demo: 'compliance-cycle',
+      },
+      {
+        heading: 'What I built',
         items: [
           { title: 'Encrypted persistence', text: 'State is stored on the device with AES-GCM.' },
           { title: 'Restart-safe scheduling', text: 'Evaluations continue correctly after a restart.' },
           { title: 'Change detection', text: 'Results are compared with the last known state.' },
-          { title: 'Retry and backoff', text: 'REST synchronisation tolerates unreliable networks.' },
+          { title: 'Retry and backoff', text: 'REST synchronisation that puts up with unreliable networks.' },
+          { title: 'From interface to cloud', text: 'Compliance data for zero trust access, connected end to end.' },
         ],
       },
-      {
-        heading: 'Integrating with ZTNA',
-        paragraphs: [
-          'Connecting the engine from interface to cloud surfaced concurrency and Protocol Buffers issues, which were traced and resolved along the way.',
-        ],
-      },
-      { heading: 'Technical challenges', pending: 'The concurrency bug worth writing up' },
+      { heading: 'The hard part', paragraphs: ['Joining the two ends surfaced concurrency and Protocol Buffers problems, which were traced and resolved along the way.'], pending: 'The concurrency bug worth writing up' },
     ],
   },
 ];

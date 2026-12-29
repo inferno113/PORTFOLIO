@@ -128,7 +128,7 @@ class PageWriter {
     switch (block.type) {
       case 'label':
         ctx.letterSpacing = '5px';
-        this.lines(block.text.toUpperCase(), x, w, `600 21px ${FONT.sans}`, 34, COLORS.accent, block.align);
+        this.lines(block.text.toUpperCase(), x, w, `600 23px ${FONT.sans}`, 34, COLORS.accent, block.align);
         ctx.letterSpacing = '0px';
         this.y += 14;
         break;
@@ -149,7 +149,7 @@ class PageWriter {
       }
       case 'lead': {
         const size = block.size ?? 44;
-        this.lines(block.text, x, w, `italic 500 ${size}px ${FONT.serif}`, size * 1.22, COLORS.inkSoft);
+        this.lines(block.text, x, w, `italic 600 ${size}px ${FONT.serif}`, size * 1.22, COLORS.inkSoft);
         this.y += 20;
         break;
       }
@@ -173,13 +173,18 @@ class PageWriter {
         let fitted: number = size;
         while (ctx.measureText(block.text).width > w && fitted > 24) ctx.font = `${(fitted -= 2)}px ${FONT.script}`;
         ctx.textAlign = block.align ?? 'left';
-        ctx.fillText(block.text, block.align === 'center' ? w / 2 : block.align === 'right' ? w : 0, 0);
+        const start = block.align === 'center' ? w / 2 : block.align === 'right' ? w : 0;
+        ctx.fillText(block.text, start, 0);
+        // A trace of a second stroke: the hairlines are too fine for a page seen at arm's length.
+        ctx.strokeStyle = COLORS.accent;
+        ctx.lineWidth = fitted * 0.012;
+        ctx.strokeText(block.text, start, 0);
         ctx.restore();
         this.y += size * 1.65;
         break;
       }
       case 'note':
-        ctx.font = `italic 500 36px ${FONT.serif}`;
+        ctx.font = `italic 600 37px ${FONT.serif}`;
         ctx.fillStyle = COLORS.pencil;
         ctx.textAlign = 'left';
         ctx.fillText(`[ ${block.text} ]`, x, this.y + 32);
@@ -221,7 +226,7 @@ class PageWriter {
         ctx.restore();
         this.y += height + 18;
         if (block.caption) {
-          this.lines(block.caption, x, w, `italic 500 28px ${FONT.serif}`, 38, COLORS.inkSoft, 'right');
+          this.lines(block.caption, x, w, `italic 600 30px ${FONT.serif}`, 38, COLORS.inkSoft, 'right');
         }
         this.y += 22;
         break;
@@ -235,8 +240,8 @@ class PageWriter {
 
   private paragraph(value: string, x: number, w: number, dropCap: boolean): void {
     const { ctx } = this;
-    const lineHeight = 47;
-    const font = `500 31px ${FONT.sans}`;
+    const lineHeight = 48;
+    const font = `500 32.5px ${FONT.sans}`;
     if (!dropCap) {
       this.lines(value, x, w, font, lineHeight, COLORS.ink);
       this.y += 22;
@@ -275,14 +280,14 @@ class PageWriter {
       ctx.fillText(String(number), x, this.y + 44);
     }
     this.lines(title, x + indent, w - indent, `600 46px ${FONT.serif}`, 52, COLORS.ink);
-    if (body) this.lines(body, x + indent, w - indent, `500 28px ${FONT.sans}`, 41, COLORS.inkSoft);
+    if (body) this.lines(body, x + indent, w - indent, `500 29.5px ${FONT.sans}`, 41, COLORS.inkSoft);
     this.y += number === undefined ? 16 : 30;
   }
 
   private fact(key: string, value: string, x: number, w: number): void {
     const { ctx } = this;
     const top = this.y;
-    ctx.font = `600 20px ${FONT.sans}`;
+    ctx.font = `600 22px ${FONT.sans}`;
     ctx.letterSpacing = '3px';
     ctx.fillStyle = COLORS.inkSoft;
     ctx.textAlign = 'left';
@@ -313,7 +318,7 @@ class PageWriter {
       ctx.fillStyle = COLORS.gold;
       ctx.fill();
       this.lines(item.title, axis + 44, w - 222, `600 44px ${FONT.serif}`, 50, COLORS.ink);
-      if (item.text) this.lines(item.text, axis + 44, w - 222, `500 27px ${FONT.sans}`, 38, COLORS.inkSoft);
+      if (item.text) this.lines(item.text, axis + 44, w - 222, `500 29px ${FONT.sans}`, 38, COLORS.inkSoft);
       this.y += 60;
     }
     ctx.fillStyle = 'rgba(168,121,58,0.6)';
@@ -386,11 +391,11 @@ export async function paintPage({ page, side, folio, runningTitle, textureWidth 
   }
   ctx.fillStyle = COLORS.inkSoft;
   ctx.textAlign = side === 'left' ? 'left' : 'right';
-  ctx.font = `500 26px ${FONT.serif}`;
+  ctx.font = `600 27px ${FONT.serif}`;
   const outer = side === 'left' ? PAGE.margin : PAGE.width - PAGE.margin;
   ctx.fillText(String(folio), outer, foot);
   ctx.textAlign = side === 'left' ? 'right' : 'left';
-  ctx.font = `italic 500 26px ${FONT.serif}`;
+  ctx.font = `italic 600 27px ${FONT.serif}`;
   ctx.fillText(runningTitle, side === 'left' ? PAGE.width - PAGE.margin : PAGE.margin, foot);
 
   return { canvas, links: writer.links };
@@ -411,6 +416,26 @@ export function paintFlyleaf(title: string, author: string, textureWidth: number
   ctx.fillStyle = COLORS.accent;
   ctx.font = `64px ${FONT.script}`;
   ctx.fillText(author, 500, 860);
+  return canvas;
+}
+
+/** The dark side of a page that turns into a detail page: a gilt frame on night-brown paper. Symmetrical, as it is seen mirrored. */
+export function paintNightLeaf(textureWidth: number): HTMLCanvasElement {
+  const scale = textureWidth / PAGE.width;
+  const { canvas, ctx } = makeCanvas(textureWidth, PAGE.height * scale);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#2b1d14';
+  ctx.fillRect(0, 0, PAGE.width, PAGE.height);
+  ctx.strokeStyle = ctx.fillStyle = '#c1924c';
+  for (const [inset, weight] of [[44, 5], [62, 2]]) {
+    ctx.lineWidth = weight;
+    ctx.strokeRect(inset, inset, PAGE.width - inset * 2, PAGE.height - inset * 2);
+  }
+  ctx.translate(PAGE.width / 2, PAGE.height / 2);
+  ctx.rotate(Math.PI / 4);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(-70, -70, 140, 140);
+  ctx.fillRect(-26, -26, 52, 52);
   return canvas;
 }
 

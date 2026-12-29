@@ -11,7 +11,9 @@ import '@fontsource/pinyon-script/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import './styles/base.css';
 import './styles/library.css';
-import './styles/paper.css';
+import './styles/night.css';
+import './styles/case.css';
+import './styles/demos.css';
 import { App } from './ui/App';
 
 const root = document.getElementById('root');

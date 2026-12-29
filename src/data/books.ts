@@ -255,7 +255,7 @@ export const books: Book[] = [
               { when: '2024', title: 'Finalist', text: 'First attempt' },
               { when: '2025', title: 'Winner', text: 'With an internship and training platform' },
             ] },
-            { type: 'text', text: 'Four user roles, more than fifteen modules, and a separate service for recommendations and mock interviews.' },
+            { type: 'text', text: 'Four kinds of user, one shared application, and a separate service for recommendations.' },
             { type: 'actions', items: [{ kind: 'detail', label: 'Explore in detail', id: 'sih-2025' }] },
           ],
         },

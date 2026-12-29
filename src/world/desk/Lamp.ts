@@ -110,17 +110,19 @@ export class Lamp {
     bulb.position.y = -0.06;
     shade.add(dome, lining, lip, cap, bulb);
 
-    const [aim, source] = [new THREE.Vector3(...LAMP.aim).sub(base), head.clone().addScaledVector(direction, 0.1)];
-    this.light = new THREE.SpotLight(COLORS.lamp, 0, 30, 1.12, 1, 1.55);
+    const [aim, source] = [new THREE.Vector3(...LAMP.aim).sub(base), new THREE.Vector3(...LAMP.source).sub(base)];
+    // Fades slowly with distance and has no edge: a soft pool over both pages.
+    this.light = new THREE.SpotLight(COLORS.lamp, 0, 30, 1.05, 1, 0.7);
     this.light.position.copy(source);
     this.light.target.position.copy(aim);
     this.light.castShadow = true;
     this.light.shadow.mapSize.setScalar(shadowSize);
-    this.light.shadow.camera.near = 0.9;
+    // Starts below the shade, which would otherwise shadow the desk itself.
+    this.light.shadow.camera.near = 3.6;
     this.light.shadow.camera.far = 16;
     this.light.shadow.bias = -0.0005;
     this.light.shadow.normalBias = 0.018;
-    this.light.shadow.radius = 4;
+    this.light.shadow.radius = 6;
 
     // What escapes around the shade: lights the lining, the neck and the nearest books.
     this.spill = new THREE.PointLight(COLORS.lamp, 0, 11, 1.9);
@@ -157,14 +159,15 @@ export class Lamp {
     this.bulb.emissiveIntensity = value * 14;
   }
 
-  /** The glow is strongest looking into the shade; the beam thins out from above. */
+  /** The glow is strongest looking into the shade. From above, over an open book, glow and beam would veil the page: both go. */
   update(camera: THREE.Camera, time: number): void {
     this.toCamera.copy(camera.position).sub(this.group.position).sub(this.halo.position).normalize();
     const into = smoothstep(-0.35, 0.75, this.toCamera.dot(this.facing));
-    this.halo.material.opacity = this.level * (0.12 + 0.88 * into) * 0.8;
+    const level = 1 - smoothstep(0.3, 0.62, this.toCamera.y);
+    this.halo.material.opacity = this.level * (0.12 * level + 0.88 * into) * 0.7;
     this.halo.visible = this.beam.visible = this.level > 0.01;
     const { uniforms } = this.beam.material;
-    uniforms.uStrength.value = this.level * (1 - 0.62 * smoothstep(0.55, 0.95, this.toCamera.y));
+    uniforms.uStrength.value = this.level * level;
     uniforms.uTime.value = time;
   }
 }

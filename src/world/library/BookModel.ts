@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { BOOK, REFLECTED } from '../../config/scene';
 import type { Book } from '../../data/types';
 import { lerp, seeded } from '../../utils/math';
+import { print } from '../reading/print';
 import { receiveReadingLight, type ShaderPatch } from '../reading/readingLight';
 import type { CoverMaps } from '../textures/bindings';
 import { makeCanvas, toTexture } from '../textures/canvas';
@@ -42,7 +43,7 @@ function pageEdges(): THREE.Texture {
 export const blankPaper = toTexture(paintBlankPaper(4));
 
 const pageMaterial = (side: THREE.Side = THREE.FrontSide): THREE.MeshStandardMaterial =>
-  receiveReadingLight(new THREE.MeshStandardMaterial({ map: blankPaper, roughness: 0.92, metalness: 0, side, envMapIntensity: 0.6 }));
+  receiveReadingLight(new THREE.MeshStandardMaterial({ map: blankPaper, roughness: 0.92, metalness: 0, side, envMapIntensity: 0.6 }), print);
 
 /**
  * A hardcover book that can physically open.

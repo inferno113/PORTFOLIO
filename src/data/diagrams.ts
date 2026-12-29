@@ -7,7 +7,7 @@ export const terminalRelay: Diagram = {
   height: 560,
   alt: 'An engineer’s terminal and a cloud service each open a WebSocket to a rendezvous service, which bridges the two streams in both directions. Kubernetes and CoreDNS route each session to the right instance.',
   nodes: [
-    { id: 'eng', x: 20, y: 60, w: 250, h: 130, label: 'Engineer', sub: 'browser terminal' },
+    { id: 'eng', x: 20, y: 60, w: 250, h: 130, label: 'Engineer', sub: 'at a terminal' },
     { id: 'rdv', x: 375, y: 40, w: 250, h: 170, label: 'Rendezvous', sub: 'goroutine bridge', accent: true },
     { id: 'svc', x: 730, y: 60, w: 250, h: 130, label: 'Cloud service', sub: 'remote shell' },
     { id: 'k8s', x: 205, y: 390, w: 270, h: 120, label: 'Downward API', sub: 'instance identity' },

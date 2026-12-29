@@ -1,0 +1,475 @@
+/*
+ * The library after dark, in type. Shared by the detail pages, the text view
+ * and the plain edition: cream on leather, gilt rules, light from one side.
+ */
+
+:root {
+  --line: rgb(217 171 98 / 0.3);
+  --cream-warm: #e8dabd;
+  --ember: #e39a72;
+}
+
+/* ------------------------------------------------------------------- blocks */
+
+.kicker,
+.label {
+  font: 500 0.8125rem/1.5 var(--mono);
+  color: var(--brass);
+}
+
+.lead {
+  font: italic 500 1.4375rem/1.35 var(--serif);
+  color: var(--cream-warm);
+}
+
+.lead--large {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.script {
+  font: 400 2.25rem/1.3 var(--script);
+  color: var(--brass);
+}
+
+.numeral {
+  font: 400 6rem/0.95 'Instrument Serif', Georgia, serif;
+  color: var(--brass);
+}
+
+.pencil {
+  font: italic 500 1.2rem/1.4 var(--serif);
+  color: var(--cream-soft);
+}
+
+.tags {
+  font: italic 600 1.2rem/1.5 var(--serif);
+  color: var(--cream-warm);
+}
+
+.entries {
+  list-style-position: inside;
+}
+
+ul.entries {
+  list-style: none;
+}
+
+.entries li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entries strong {
+  font: 600 1.375rem/1.2 var(--serif);
+}
+
+.entries span {
+  display: block;
+  color: var(--cream-soft);
+}
+
+.facts > div {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.8125rem;
+  color: var(--cream-soft);
+}
+
+.facts dd {
+  font: 600 1.25rem/1.25 var(--serif);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 9px solid #2c1c12;
+  outline: 1px solid rgb(217 171 98 / 0.55);
+  outline-offset: -9px;
+  box-shadow: 0 22px 44px -20px #000;
+}
+
+.figure canvas {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.figure figcaption {
+  margin-top: 12px;
+  font: italic 500 1.0625rem/1.3 var(--serif);
+  color: var(--cream-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inline-link {
+  font: inherit;
+  text-align: left;
+  text-decoration: underline 1px var(--brass);
+  text-underline-offset: 0.18em;
+}
+
+.inline-link:hover {
+  color: var(--brass);
+}
+
+/* Tooled leather, dyed in --cloth and lit from the upper left like everything else in the room. */
+.mat {
+  position: relative;
+  padding: clamp(14px, 2.4vw, 34px);
+  border: 24px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23d9ab62'%3E%3Cpath d='M10.5 10.5h75v75h-75z' stroke-opacity='.7'/%3E%3Cpath d='M16.5 16.5h63v63h-63z' stroke-opacity='.3'/%3E%3C/g%3E%3Cg fill='%23d9ab62'%3E%3Cpath d='M13.5 6l7.5 7.5-7.5 7.5L6 13.5zM82.5 6l7.5 7.5-7.5 7.5-7.5-7.5zM13.5 75l7.5 7.5-7.5 7.5L6 82.5zM82.5 75l7.5 7.5-7.5 7.5-7.5-7.5z'/%3E%3C/g%3E%3C/svg%3E") 32;
+  background-color: color-mix(in oklab, var(--cloth, #3a2a1c) 56%, #130d09);
+  background-origin: border-box;
+  background-image:
+    radial-gradient(110% 100% at 18% -12%, rgb(255 206 140 / 0.2), transparent 60%),
+    linear-gradient(rgb(8 5 3 / 0.06), rgb(8 5 3 / 0.46)),
+    url('/scene/leather-height.webp');
+  background-size: auto, auto, 620px;
+  background-blend-mode: normal, normal, soft-light;
+  box-shadow: 0 34px 70px -34px #000;
+}
+
+/* Small brass type needs more light on leather than on the dark. */
+.mat :is(.kicker, .label) {
+  color: #f2cc8c;
+}
+
+/* ----------------------------------------------------------------- diagrams */
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--cream-soft);
+}
+
+.diagram text {
+  text-anchor: middle;
+  fill: currentColor;
+}
+
+.diagram__edge {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.diagram__edge text {
+  stroke: none;
+  font: italic 500 28px var(--serif);
+}
+
+.diagram__node rect {
+  fill: rgb(12 8 6 / 0.5);
+  stroke: rgb(217 171 98 / 0.6);
+  stroke-width: 2;
+}
+
+.diagram__label {
+  font: 600 36px var(--serif);
+  color: var(--cream);
+}
+
+.diagram__sub {
+  font-family: var(--sans);
+}
+
+.diagram__node--accent rect {
+  stroke: var(--brass);
+  stroke-width: 4;
+}
+
+.diagram__node--accent .diagram__label {
+  color: var(--brass);
+}
+
+/* ------------------------------------------------------- the room around it */
+
+.air {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.air__room {
+  position: absolute;
+  inset: -5%;
+  background-position: 82% 40%;
+  background-size: cover;
+  filter: blur(4px) brightness(1.2);
+  animation: settle-in 1.8s var(--ease) both;
+}
+
+/* Deep enough everywhere for small type, and open towards the window. */
+.air__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(64% 84% at 4% -8%, rgb(255 176 94 / 0.2), transparent 72%),
+    linear-gradient(100deg, rgb(12 9 8 / 0.84) 8%, rgb(12 9 8 / 0.6) 52%, rgb(12 9 8 / 0.7)),
+    linear-gradient(transparent 40%, rgb(12 9 8 / 0.62));
+}
+
+/* The room steps back once there is something to read. */
+.air__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  opacity: min(0.3, var(--read, 0) * 6);
+}
+
+.air__light {
+  position: absolute;
+  top: -560px;
+  left: -560px;
+  width: 1120px;
+  height: 1120px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 196 120 / 0.15), rgb(255 178 98 / 0.05) 48%, transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.air__dust i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 220 168 / 0.75), transparent);
+  animation: drift 18s linear infinite;
+}
+
+@keyframes settle-in {
+  from {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 24px);
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(46px, -130px);
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------- the text view */
+
+.leaf {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.leaf > * + *,
+.flat__spread > div > * + * {
+  margin-top: 18px;
+}
+
+.leaf h3,
+.flat__spread h3 {
+  font-size: clamp(2.1rem, 4.4vw, 3rem);
+  white-space: pre-line;
+}
+
+.leaf hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------------------- the plain edition */
+
+.flat {
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+.flat__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 5vw, 76px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(36px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(16px, 3.4vh, 56px);
+}
+
+.flat__head h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(3.1rem, 9.4vw, 8rem);
+  line-height: 0.88;
+}
+
+.flat__head .button {
+  margin-top: 28px;
+}
+
+/* The same frame as on the desk. */
+.flat__photo {
+  flex: none;
+  width: clamp(120px, 19vw, 250px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border: 12px solid #e2d5ba;
+  outline: 9px solid #4a2b17;
+  box-shadow: 0 0 0 10px #a37a3e, 0 40px 70px -14px #000;
+}
+
+.flat__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 5vw, 64px) 0;
+}
+
+.flat__row button {
+  display: grid;
+  flex: 0 1 138px;
+  align-content: space-between;
+  justify-items: center;
+  min-width: 0;
+  height: 250px;
+  padding: 14px 2px;
+  color: #f0d59c;
+  background-color: var(--binding);
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(255 235 200 / 0.14) 20%, transparent 55%, rgb(0 0 0 / 0.5)), url('/scene/linen-height.webp');
+  background-size: auto, 300px;
+  background-blend-mode: normal, soft-light;
+  box-shadow: inset 0 11px 0 -9px rgb(240 213 156 / 0.7), inset 0 -11px 0 -9px rgb(240 213 156 / 0.7), 0 16px 26px -12px #000;
+  transition: transform 0.35s var(--ease);
+}
+
+.flat__row button:nth-child(3n + 1) {
+  height: 240px;
+}
+
+.flat__row button:nth-child(3n) {
+  height: 262px;
+}
+
+.flat__row button:hover,
+.flat__row button:focus-visible {
+  transform: translateY(-16px);
+}
+
+.flat__row i {
+  font: 400 1.05rem/1 'Instrument Serif', serif;
+}
+
+.flat__row span {
+  font: 600 1.0625rem/1.05 var(--serif);
+  text-orientation: sideways;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.flat__row + .flat__book {
+  border-top: 14px solid #3a2012;
+  border-image: linear-gradient(#6a3d20, #2a160c) 1;
+}
+
+.flat__book {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(44px, 9vh, 96px) clamp(20px, 5vw, 64px) 0;
+  scroll-margin-top: -20px;
+}
+
+.flat__book > h2 {
+  margin-bottom: 26px;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+}
+
+.flat__book > h2 span {
+  font: 400 0.8em/1 'Instrument Serif', serif;
+  color: var(--brass);
+}
+
+/* An open book, seen in the dark: two pages and the shadow between them. */
+.flat__spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 88px);
+  scroll-margin-top: 24px;
+}
+
+.flat__spread::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 60px);
+  background: linear-gradient(90deg, transparent, rgb(5 3 2 / 0.5) 49.5%, rgb(255 220 170 / 0.12) 50.5%, transparent);
+  pointer-events: none;
+}
+
+.flat__spread > div {
+  position: relative;
+}
+
+.flat__spread + .flat__spread {
+  margin-top: 28px;
+}
+
+/* --------------------------------------------------------------- arrivals */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.9s var(--ease);
+  }
+
+  [data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .flat__head {
+    display: block;
+  }
+
+  .flat__photo {
+    margin: 10px 0 34px 10px;
+  }
+
+  .flat__spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flat__spread::before {
+    display: none;
+  }
+
+  .flat__row {
+    gap: 4px;
+  }
+
+  .mat {
+    border-width: 16px;
+  }
+}

@@ -92,8 +92,8 @@ export class SpreadCache {
     texture.flipY = false;
     texture.repeat.y = -1;
     texture.offset.y = 1;
-    // Snapping to one mip level keeps small type crisp.
-    texture.minFilter = THREE.LinearMipmapNearestFilter;
+    // Blended between sizes, so that sharpness never changes in the middle of a word.
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.needsUpdate = true;
     await nextFrame();
     this.upload(texture);

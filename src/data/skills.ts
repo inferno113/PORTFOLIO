@@ -17,7 +17,7 @@ export const skillPlates: SkillPlate[] = [
     items: [
       { title: 'Go', text: 'Backend services and device agents at Privafy' },
       { title: 'TypeScript & JavaScript', text: 'Full-stack products' },
-      { title: 'Python', text: 'FastAPI and ML services' },
+      { title: 'Python', text: 'Services, scripts and algorithms' },
       { title: 'C++', text: 'Algorithms and problem solving' },
       { title: 'SQL · Bash', text: 'Data and automation' },
     ],
@@ -28,7 +28,7 @@ export const skillPlates: SkillPlate[] = [
     lead: 'Machinery that should run unnoticed.',
     items: [
       { title: 'Node.js · Express', text: 'REST APIs and middleware' },
-      { title: 'FastAPI', text: 'Interview and recommendation services' },
+      { title: 'FastAPI', text: 'Python services, as in Saksham' },
       { title: 'WebSockets', text: 'Live terminal sessions' },
       { title: 'Authentication', text: 'JWT sessions and role-based access' },
     ],

@@ -20,6 +20,8 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  /* Old-style figures would turn Judge0 into Judgeo. Every `font` shorthand resets this, hence the force. */
+  font-variant-numeric: lining-nums !important;
 }
 
 html {

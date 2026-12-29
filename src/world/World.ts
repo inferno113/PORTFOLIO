@@ -929,13 +929,12 @@ export class World {
     line.to(state, { t: to, duration: this.time(duration), ease: 'sine.inOut', onUpdate: apply, onComplete: apply }, 0);
   }
 
-  /** A filament catching: a flicker, a dip, then steady light. */
+  /** A filament warming: it catches at once, then takes its time to full strength, with no flash on the way. */
   private lightLamp(line: gsap.core.Timeline, at: number): void {
     const d = this.time(TIMING.lamp);
     const { lamp } = this.desk;
-    line.to(lamp, { brightness: 0.7, duration: d * 0.14, ease: 'none' }, at);
-    line.to(lamp, { brightness: 0.32, duration: d * 0.16, ease: 'none' }, at + d * 0.16);
-    line.to(lamp, { brightness: 1, duration: d, ease: 'power2.out' }, at + d * 0.34);
+    line.to(lamp, { brightness: 0.35, duration: d * 0.3, ease: 'power1.in' }, at);
+    line.to(lamp, { brightness: 1, duration: d * 1.9, ease: 'sine.out' }, at + d * 0.3);
   }
 
   dispose(): void {

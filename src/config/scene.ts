@@ -54,6 +54,11 @@ export const PORTRAIT = {
 export const LAMP = {
   base: [-5.75, 0, -0.35],
   head: [-4.4, 2.95, 0.8],
+  /**
+   * Where its light is worked out from: above the shade, not at the bulb. Real
+   * bulbs this close light the near page twice as brightly as the far one.
+   */
+  source: [-3.2, 5.3, 1.3],
   /** The point of the desk the shade is turned towards. */
   aim: [-0.35, 0, 1.95],
 } as const;
@@ -93,13 +98,15 @@ export const BACKDROP = {
 
 export const COLORS = {
   background: 0x080504,
+  /** Where detail pages begin and end: --night in styles/base.css. */
+  night: '#0c0908',
   paper: '#f4ecdb',
   paperTinted: '#ecdfc6',
   ink: '#140d09',
-  inkSoft: '#35271d',
-  accent: '#6e2413',
-  gold: '#a8793a',
-  pencil: '#5d5348',
+  inkSoft: '#2c2017',
+  accent: '#7a2712',
+  gold: '#96682c',
+  pencil: '#4d4338',
   lamp: 0xffd2a0,
   spotlight: 0xffe9c8,
 } as const;
@@ -110,18 +117,18 @@ export const LIGHT = {
   /** Warm light from the right, so that covers show their colour. */
   fill: 380,
   environment: 1.0,
-  lamp: 70,
-  lampSpill: 5,
+  lamp: 17,
+  lampSpill: 3,
   /** Brightness of the lamp while browsing, 0..1. At 0 it switches on when a book opens. */
   lampAtRest: 0,
   /** How far the room dims once the lamp is lit. */
-  roomWhileReading: 0.2,
+  roomWhileReading: 0.32,
 } as const;
 
 /** Cursor reading light. */
 export const SPOTLIGHT = {
-  radius: 0.95,
-  intensity: 1.7,
+  radius: 1.05,
+  intensity: 1.05,
   /** Higher follows the cursor more tightly. */
   follow: 14,
   fade: 8,

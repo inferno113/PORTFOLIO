@@ -1,13 +1,12 @@
 import * as THREE from 'three';
-import { BOOK } from '../../config/scene';
+import { BOOK, COLORS } from '../../config/scene';
 import { lerp, smoothstep } from '../../utils/math';
+import { paintNightLeaf } from '../textures/pagePainter';
+import { toTexture } from '../textures/canvas';
+import { print } from './print';
+import { receiveReadingLight } from './readingLight';
 
 const STEPS = 28;
-/**
- * Light that, after the film response in look.ts, lands exactly on the paper
- * colour of the detail page (--paper), so the page can take over unseen.
- */
-const PAPER_GLOW = new THREE.Color(3.478, 2.463, 1.092);
 /** Clearance above the page beneath, against flicker. */
 const LIFT = 0.012;
 
@@ -23,23 +22,25 @@ export interface SheetOrigin {
 
 /**
  * A single page that leaves the book, turns towards the visitor and grows
- * until its blank reverse fills the view. The detail page is then laid over it.
+ * until its dark reverse fills the view. The detail page is then laid over it.
  */
 export class FlipSheet {
   static readonly steps = STEPS;
   readonly group = new THREE.Group();
   private readonly geometry = new THREE.BufferGeometry();
+  private readonly blank: THREE.Texture;
   private readonly front: THREE.MeshStandardMaterial;
-  private readonly back: THREE.MeshStandardMaterial;
+  private readonly back: THREE.MeshLambertMaterial;
   private origin: SheetOrigin | null = null;
   private readonly rotation = new THREE.Quaternion();
   private readonly end = new THREE.Vector3();
   private readonly axis = new THREE.Vector3(0, 1, 0);
 
   constructor(blank: THREE.Texture) {
-    const options = { roughness: 0.95, envMapIntensity: 0.6, emissiveIntensity: 0 };
-    this.front = new THREE.MeshStandardMaterial({ ...options, emissive: '#ffffff', side: THREE.FrontSide, map: blank, emissiveMap: blank });
-    this.back = new THREE.MeshStandardMaterial({ ...options, emissive: PAPER_GLOW, side: THREE.BackSide, map: blank });
+    this.blank = blank;
+    this.front = receiveReadingLight(new THREE.MeshStandardMaterial({ roughness: 0.92, envMapIntensity: 0.6, map: blank }), print);
+    // Left out of the film response, so that it ends on exactly the colour the detail page starts from.
+    this.back = new THREE.MeshLambertMaterial({ map: toTexture(paintNightLeaf(512)), emissive: COLORS.night, side: THREE.BackSide, toneMapped: false });
     const count = (STEPS + 1) * 2;
     this.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
     this.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
@@ -57,7 +58,7 @@ export class FlipSheet {
 
   begin(origin: SheetOrigin, texture: THREE.Texture | null): void {
     this.origin = origin;
-    this.front.map = this.front.emissiveMap = texture ?? this.back.map;
+    this.front.map = texture ?? this.blank;
     const uv = this.geometry.getAttribute('uv') as THREE.BufferAttribute;
     // Vertices always run left to right, so the front face winds the same way.
     for (let i = 0; i <= STEPS; i++) {
@@ -73,7 +74,7 @@ export class FlipSheet {
     this.origin = null;
   }
 
-  /** t = 0 lies in the book, t = 1 fills the camera's view with blank paper. */
+  /** t = 0 lies in the book, t = 1 fills the camera's view with the dark reverse. */
   update(t: number, camera: THREE.PerspectiveCamera): void {
     if (!this.origin) return;
     const { position, quaternion, scale, side } = this.origin;
@@ -94,11 +95,10 @@ export class FlipSheet {
       .multiply(this.rotation.setFromAxisAngle(this.axis, -side * Math.PI * flip));
 
     this.bend(0.72 * Math.sin(Math.PI * flip), side, smoothstep(0, 0.3, t));
-    const glow = smoothstep(0.3, 0.92, t);
-    for (const material of [this.front, this.back]) {
-      material.emissiveIntensity = glow;
-      material.color.setScalar(0.8 * (1 - glow));
-    }
+    // The leaf falls dark as it closes over the lamp.
+    this.front.color.setScalar(lerp(0.8, 0.5, smoothstep(0.1, 0.5, t)));
+    this.back.color.setScalar(1 - smoothstep(0.55, 0.96, t));
+    this.back.emissiveIntensity = smoothstep(0.4, 0.96, t);
   }
 
   /** The free edge trails behind the binding edge as the page swings. */
