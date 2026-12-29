@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.env*
+tools/room/assets
+tools/room/out
+__pycache__
